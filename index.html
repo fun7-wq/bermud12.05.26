@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВЕСТНИК ТРЕУГОЛЬНИКА | Эксклюзивный Выпуск</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Дорогие журнальные шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;0,900;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            /* Цвет дорогой журнальной бумаги */
+            background-color: #F9F8F6;
+            color: #1A1A1A;
+            font-family: 'Lora', serif;
+        }
+        
+        /* Шрифты для заголовков и навигации */
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-sans-chic {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Стиль для первой буквы абзаца (Буквица) */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            line-height: 0.8;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            color: #9f1239; /* Глубокий бордовый цвет */
+            font-weight: 900;
+        }
+
+        /* Оформление фото как в печатном издании */
+        .editorial-photo-frame {
+            background: #ffffff;
+            padding: 0.75rem;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.15);
+            transform: rotate(-1deg);
+            transition: transform 0.5s ease;
+        }
+        .editorial-photo-frame.reverse {
+            transform: rotate(1.5deg);
+        }
+        .editorial-photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+            z-index: 10;
+        }
+
+        /* Тонкие линии для эстетики */
+        .fine-line {
+            height: 1px;
+            background: #1A1A1A;
+            width: 100%;
+        }
+        .fine-line-light {
+            height: 1px;
+            background: #D1D1D1;
+            width: 100%;
+        }
+
+        /* Рулетка */
+        #roulette-result {
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(10px);
+            display: none;
+        }
+        #roulette-result.show {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-800 selection:text-white pb-24">
+
+    <!-- Обложка / Шапка -->
+    <header class="pt-16 pb-12 px-4 text-center max-w-5xl mx-auto">
+        <p class="font-sans-chic text-rose-800 font-semibold tracking-[0.2em] uppercase mb-4 text-xs md:text-sm">Эксклюзивный спецвыпуск</p>
+        
+        <div class="fine-line mb-2"></div>
+        <div class="fine-line mb-8" style="height: 3px;"></div>
+        
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-none font-editorial tracking-tight text-gray-900 uppercase">
+            Вестник <br /> Треугольника
+        </h1>
+        
+        <div class="fine-line mt-8 mb-2" style="height: 3px;"></div>
+        <div class="fine-line mb-6"></div>
+        
+        <p class="text-lg md:text-2xl text-gray-600 italic font-editorial">Топ-10 участников по активу за неделю. Интриги, скандалы, расследования.</p>
+    </header>
+
+    <!-- Навигация (Оглавление) -->
+    <nav class="sticky top-0 z-50 bg-[#F9F8F6]/90 backdrop-blur-md border-y border-gray-300 py-4 px-4 shadow-sm">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-center overflow-x-auto gap-4 pb-2 snap-x scrollbar-hide font-sans-chic" style="scrollbar-width: none;">
+                <a href="#natasha" class="snap-start shrink-0 text-xs md:text-sm font-semibold tracking-widest uppercase text-gray-500 hover:text-rose-800 transition-colors">01. Наташа</a>
+                <a href="#morkovka" class="snap-start shrink-0 text-xs md:text-sm font-semibold tracking-widest uppercase text-gray-500 hover:text-rose-800 transition-colors">02. МУРковка</a>
+                <a href="#anya" class="snap-start shrink-0 text-xs md:text-sm font-semibold tracking-widest uppercase text-gray-500 hover:text-rose-800 transition-colors">03. Аня</a>
+                <a href="#jessie" class="snap-start shrink-0 text-xs md:text-sm font-semibold tracking-widest uppercase text-gray-500 hover:text-rose-800 transition-colors">04. Jessie</a>
+                <a href="#ilya" class="snap-start shrink-0 text-xs md:text-sm font-semibold tracking-widest uppercase text-gray-500 hover:text-rose-800 transition-colors">05. Илья</a>
+                <a href="#milka" class="snap-start shrink-0 text-xs md:text-sm font-semibold tracking-widest uppercase text-gray-500 hover:text-rose-800 transition-colors">06. Милка</a>
+                <a href="#roman" class="snap-start shrink-0 text-xs md:text-sm font-semibold tracking-widest uppercase text-gray-500 hover:text-rose-800 transition-colors">07. Роман</a>
+                <a href="#ksyu" class="snap-start shrink-0 text-xs md:text-sm font-semibold tracking-widest uppercase text-gray-500 hover:text-rose-800 transition-colors">08. Ксю</a>
+                <a href="#pablo" class="snap-start shrink-0 text-xs md:text-sm font-semibold tracking-widest uppercase text-gray-500 hover:text-rose-800 transition-colors">09. Пабло</a>
+                <a href="#kitsuni" class="snap-start shrink-0 text-xs md:text-sm font-semibold tracking-widest uppercase text-gray-500 hover:text-rose-800 transition-colors">10. Китсуни</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="max-w-5xl mx-auto px-4 mt-16 md:mt-24 space-y-24 md:space-y-32">
+
+        <!-- 1. Наташа -->
+        <article id="natasha" class="scroll-mt-32">
+            <div class="md:grid md:grid-cols-12 gap-12 items-start">
+                <!-- Текст -->
+                <div class="md:col-span-7 order-2 md:order-1 mt-8 md:mt-0">
+                    <div class="font-sans-chic text-rose-800 font-bold tracking-[0.2em] uppercase mb-4 text-xs">#01 Место</div>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 font-editorial uppercase tracking-tight text-gray-900">Наташа</h2>
+                    
+                    <div class="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 font-sans-chic uppercase tracking-wide text-gray-900">🔥 Официальный козел отпущения года</h3>
+                            <p class="drop-cap">В чате наконец-то нашли виновника абсолютно всех бед человечества, и это — Наташа. Рома и Stríðs sonur постановили: подгорели котлеты — виновата Наташа, разварились пельмени — виновата тоже она. Stríðs sonur вообще предложил внести в Библию восьмой грех: «Если какая-то хуйня идет не так и ты не обвинил Наташу — это грех». Наша героиня сопротивлялась недолго и смиренно приняла судьбу, заявив: «В прошлой жизни я, наверное, была Гитлером. Или Наполеоном».</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🔪 Гастрономические катастрофы</h3>
+                            <p>Диета Наташи — это отдельный вид искусства. Она гордо заявила, что у нее диета, после чего призналась, что варила сосиски с гречкой, но «сосиски ток взорвалис🤣». В перерывах между взрывающейся едой она успевает фукать на медуза (medusai) за то, что тот ест печень, и мечтает о жареных желудках и куриных сердечках на черном хлебушке. А когда речь заходит о классической окрошке, Наташа признает только квас, сыворотку или воду, категорически отвергая извращения в виде окрошки на кефире или (упаси господь) на виски.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🩸 Ритуалы и фрэш из комаров</h3>
+                            <p>Когда в чате зашла речь о том, что для бункера или сатанинского обряда нужна кровь девственницы (или хотя бы девственника), Наташа предложила гениальный стартап. Зачем искать людей, если можно добыть кровь девственных комаров? Она на полном серьезе обсуждала идею «фрэша из свежевыжатого комара» и прикидывала, сколько этих кровососущих тварей нужно шлепнуть, чтобы нацедить хотя бы литр. Эко-френдли сатанизм, который мы заслужили!</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🐈 Домашнее насилие</h3>
+                            <p>Если вы думали, что Наташа держит в страхе только чат, то ошибаетесь. Дома её терроризирует собственная кошка-спасениш, которую когда-то хотели усыпить. Кошка использует Наташу как когтеточку и полосу препятствий, раздирая руки в кровь. Оценивая уровень своей доброты, Наташа философски резюмировала: «Вот сейчас вот спустя столько лет, я думаю, лучше бы убила».</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🌿 Битва экстрасенсов</h3>
+                            <p>Ожесточенный спор вспыхнул между Наташей и m.a.s.t.e.r. из-за цветения черемухи. Наташа свято верит народной примете, что черемуха цветет исключительно к холодам. Когда оппонент привел в пример свою бабушку, которая трактовала примету иначе, Наташа выдала железобетонный аргумент, не терпящий возражений: «У тебя бабушка неправильная, поломная какая-то!».</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🍷 Ночной дожор и K-pop</h3>
+                            <p>Ночью наша героиня любит расслабиться. Она закидывается виски с колой («на донышке!»), уверяя m.a.s.t.e.r., что от нее не должно пахнуть перегаром, и делает всё это под музыку BTS, которую якобы включила сестра. Ну а как иначе снимать стресс, если ты владеешь целым чатом рабов? Наташа так прямо и заявляет: «Я вся моя. И вы все мои», великодушно добавляя, что мыслить надо шире и это вовсе не рабовладельческий строй.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Фото -->
+                <div class="md:col-span-5 order-1 md:order-2">
+                    <div class="editorial-photo-frame relative mx-auto max-w-[400px]">
+                        <img src="https://i.imgur.com/Kw8wnOT.jpeg" alt="Наташа" class="w-full h-auto object-contain bg-gray-100" onerror="this.src='https://via.placeholder.com/600x800/e2e8f0/64748b?text=Наташа'">
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="fine-line-light mx-auto w-1/3"></div>
+
+        <!-- 2. МУРковка -->
+        <article id="morkovka" class="scroll-mt-32">
+            <div class="md:grid md:grid-cols-12 gap-12 items-start">
+                <!-- Фото -->
+                <div class="md:col-span-5">
+                    <div class="editorial-photo-frame reverse relative mx-auto max-w-[400px]">
+                        <img src="https://i.imgur.com/7YhdQfV.jpeg" alt="МУРковка" class="w-full h-auto object-contain bg-gray-100" onerror="this.src='https://via.placeholder.com/600x800/e2e8f0/64748b?text=МУРковка'">
+                    </div>
+                </div>
+                <!-- Текст -->
+                <div class="md:col-span-7 mt-8 md:mt-0">
+                    <div class="font-sans-chic text-gray-500 font-bold tracking-[0.2em] uppercase mb-4 text-xs">#02 Место</div>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 font-editorial uppercase tracking-tight text-gray-900">МУРковка</h2>
+                    
+                    <div class="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 font-sans-chic uppercase tracking-wide text-gray-900">🎭 Множественные личности и потеря власти</h3>
+                            <p class="drop-cap">У нашей героини наблюдается явный кризис самоидентификации. Только за последнее время она успела побывать «💃танцувальной марковью», солидной женщиной «Зинаидой Арсеньевной 💅» и даже отмороженной «🥶 якуна мататой». При этом к своим админским обязанностям относится с философским пофигизмом, прямо заявляя: «я шутка, а не одмин». Жилищный вопрос тоже стоит остро: некий Карл коварно сменил замки, оставив Морковку на улице. Теперь она, видимо, планирует жить в огромном встроенном угловом шкафу, прицениваясь к его стоимости прямо в чате.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">📚 Что читают овощи</h3>
+                            <p>Если вы думали, что в голове у этой дамы розовые пони, то вы жестоко ошибаетесь. Классику и стихи она не переваривает, зато обожает читать про маньяков, психологию, демоноведение, некрологию и прочую эзотерическую дичь. Видимо, именно эта литература вдохновила её на гениальный сценарий для хоррора про тараканов, где для пущей реалистичности белый парень должен сожрать темнокожего.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🦜 Птичий двор на балконе</h3>
+                            <p>В перерывах между чтением про серийных убийц, Морковка планирует стать матерью... цыплят. Она на полном серьезе нашла инкубатор и собирается выращивать их на балконе. В качестве альтернативы рассматриваются попугаи-неразлучники, потому что, по её наивному мнению, они «тихие». Ждем, когда этот зверинец начнет конфликтовать со стиральной машиной.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">💸 Финансовый кризис</h3>
+                            <p>Жизнь бьет по Морковке рублем. Во-первых, она сломала шнур от зарядки и теперь молится всем богам на беспроводные технологии. Во-вторых, её личная инфляция измеряется в апельсиновом соке, цены на который, по её словам, улетели в космос. Ну а как жить без сока, если это единственный способ выжить в суровых реалиях чата?</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🚽 Выживание с комфортом</h3>
+                            <p>Когда в чате началось планирование эвакуации в гипотетический бункер, Морковка сразу расставила приоритеты. Никаких лишений — туалет в бункере должен быть исключительно фирмы Lacoste! А чтобы бороться с картофельными жуками, она пообещала притащить пульверизаторы. Выживать так с шиком и чистыми лапками.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="fine-line-light mx-auto w-1/3"></div>
+
+        <!-- 3. Аня -->
+        <article id="anya" class="scroll-mt-32">
+            <div class="md:grid md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-7 order-2 md:order-1 mt-8 md:mt-0">
+                    <div class="font-sans-chic text-rose-800 font-bold tracking-[0.2em] uppercase mb-4 text-xs">#03 Место</div>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 font-editorial uppercase tracking-tight text-gray-900">Аня</h2>
+                    
+                    <div class="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 font-sans-chic uppercase tracking-wide text-gray-900">🎧 Технологическое фиаско</h3>
+                            <p class="drop-cap">Аня устроила переполох вселенского масштаба из-за пропавших наушников, требуя экстрасенсорной помощи от чата. Пока Пабло ванговал, что они забыты в коляске или унитазе, а Морковка предлагала искать в холодильнике, Аня провела спецоперацию. И что вы думаете? Нашла их в коробке с поделками старшего наследника! Но карма — штука жестокая. Триумф длился недолго: оказалось, что в ее новом телефоне тупо нет разъема для этих наушников. Занавес, истерика, расходимся.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">💔 Санта-Барбара: Любовь и коммерция</h3>
+                            <p>Отношения Ани и 𝙋𝙖𝙗𝙡𝙤 𝙀𝙨𝙘𝙤𝙗𝙖𝙧 развиваются по сценарию низкобюджетной драмы. Она официально окрестила его своим «нищим романтиком». Пабло сыплет пикаперскими комплиментами, заявляя, что Аня выглядит как ювелирный магазин, в который обязательно нужно проникнуть. В ответ наша героиня прагматично намекает, что лучшее сообщение от мужчины — это СМС о зачислении денег, и вообще, она с ним ровно до тех пор, пока на горизонте не появится кто-то побогаче. Впрочем, женская логика непобедима: Аня все же признается, что от одного видео-кружочка Пабло у нее сносит крышу.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">📏 Экспертное мнение: Машины для пыток</h3>
+                            <p>Пока некий Иван методично умолял весь чат (и особенно Аню) показать хотя бы правую грудь, Аня раздавала базу. В ответ на выклянчивания она гениально парировала: «Был бы у меня хуй, я бы показала». Более того, Аня постановила: нормальный размер мужского достоинства — это стандартный, а огромные агрегаты — это просто «машины для пыток», которыми получать удовольствие физически невозможно.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🍼 Хроники выживания: Ванная как роскошь</h3>
+                            <p>Материнство Ани — это отдельный квест на выживание, где она носит гордое звание «ДваждыЯмать». Пока обычные люди моются в душе, Аня ловит дзен под крики младшего наследника, стоя вся в пене. Младший оказался с характером: вцепляется отцу в бороду мертвой хваткой, как клещ, и не разжимает кулачки. При этом Аня с ужасом и отвращением смотрит на безработных диванных мужиков с пивом и заявляет, что такие персонажи идут лесом — она требует, чтобы мужчина зарабатывал и обеспечивал.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-5 order-1 md:order-2">
+                    <div class="editorial-photo-frame relative mx-auto max-w-[400px]">
+                        <img src="https://i.imgur.com/NOtxqgG.jpeg" alt="Аня" class="w-full h-auto object-contain bg-gray-100" onerror="this.src='https://via.placeholder.com/600x800/e2e8f0/64748b?text=Аня'">
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="fine-line-light mx-auto w-1/3"></div>
+
+        <!-- 4. Jessie -->
+        <article id="jessie" class="scroll-mt-32">
+            <div class="md:grid md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-5">
+                    <div class="editorial-photo-frame reverse relative mx-auto max-w-[400px]">
+                        <img src="https://i.imgur.com/0njtEhb.jpeg" alt="Jessie" class="w-full h-auto object-contain bg-gray-100" onerror="this.src='https://via.placeholder.com/600x800/e2e8f0/64748b?text=Jessie'">
+                    </div>
+                </div>
+                <div class="md:col-span-7 mt-8 md:mt-0">
+                    <div class="font-sans-chic text-gray-500 font-bold tracking-[0.2em] uppercase mb-4 text-xs">#04 Место</div>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 font-editorial uppercase tracking-tight text-gray-900">Jessie</h2>
+                    
+                    <div class="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 font-sans-chic uppercase tracking-wide text-gray-900">🐹 Травмы детства</h3>
+                            <p class="drop-cap">Начнем с самого темного. Наш герой на полном серьезне рассказал историю о том, как кто-то убедил его, что микроволновка — это солярий для питомцев. И судя по его ремарке, хомяки с этим утверждением оказались категорически не согласны. Но это еще цветочки! Обсуждая дефицит ласки, Jessie признался, что отцовская грудь кормила его лет до 16, пока батя не сказал «хватит». После этого парня воспитывала соседка-инвалид, которая не ходила и не говорила, поэтому он сам для себя решил, что она ни против чего не возражает. Уровень чернухи в этом чате пробил дно Марианской впадины.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🌊 Морской волк с ипотекой</h3>
+                            <p>Пока мы тут сидим на диванах, наш романтик работает моряком на вахтах до 4 утра и прямо сейчас рассекает свинцовые воды Карского моря. Видимо, морская качка пагубно влияет на финансовую грамотность, ведь он умудрился купить какие-то обучающие курсы, взяв на них ипотеку. А чтобы быть готовым к грядущему апокалипсису и отключению интернета, он уже сейчас скачивает и «засушивает» смешные рилсы про запас. Гений выживания, не иначе!</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🎬 ТараКаннский кинофестиваль</h3>
+                            <p>Jessie Jungle врывается в мировой кинематограф! Он решил спродюсировать остросюжетный хоррор про таракана, падающего со стула, причем на главную роль планирует взять Тома Круза (из-за подходящего роста). Премьера должна состояться на элитном «ТараКаннском» фестивале. Единственная проблема — Круз игнорит нашего продюсера еще с 2012 года. А всё потому, что Jessie однажды написал актеру с похвалой, как круто тот сыграл в «Титанике», а потом осознал, что Тома там вообще-то не было.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🩸 Сатанизм, Оливье и Матча</h3>
+                            <p>Отдельный вид искусства — это подготовка Jessie к переезду в бункер и лесным ритуалам. Для мистического обряда по воскрешению «кое-кого» ему срочно потребовалась кровь девственницы. Проводить кастинги ему лень, поэтому он предложил два гениальных стартапа: либо тупо заказать девственную кровь на Озоне, либо просто подкрашивать чай матча. И главное условие любого апокалипсиса от нашего маэстро — в бункер обязательно нужно спускаться под эпичный трек, а вместо огорода разводить джакузи с селедкой под шубой и бассейны из икры.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🔞 Эксперт по Онлифансу</h3>
+                            <p>Когда у Jessie спросили, что такое «Онлифанс», он выдал определение, которое должно войти в учебники: «Это приложение для собак. Типа платишь и говоришь "фас"». Впрочем, свои пикап-навыки он оттачивает весьма специфично: флиртует с участницей, рассказывая, что курит чисто для того, чтобы казаться старше, и хвастается, что в первом классе уже вовсю писал стоя.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="fine-line-light mx-auto w-1/3"></div>
+
+        <!-- 5. Илья -->
+        <article id="ilya" class="scroll-mt-32">
+            <div class="md:grid md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-7 order-2 md:order-1 mt-8 md:mt-0">
+                    <div class="font-sans-chic text-rose-800 font-bold tracking-[0.2em] uppercase mb-4 text-xs">#05 Место</div>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 font-editorial uppercase tracking-tight text-gray-900">Илья <span class="text-2xl text-gray-400 lowercase">(medusai)</span></h2>
+                    
+                    <div class="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 font-sans-chic uppercase tracking-wide text-gray-900">🥩 Гастрономический террор</h3>
+                            <p class="drop-cap">Пока нормальные люди наслаждаются шашлыками (кстати, розжиг, вызывающий рак, его вообще не пугает), medusai методично агитирует весь чат жарить мозги, куриные сердечки и печень. Женская половина чата в лице Харли и Наташи коллективно плюется от ужаса, но наш гурман непреклонен. Запивает он эти деликатесы квасом, а если хочется экзотики — заваривает себе лапшу со вкусом мохито. Ну и куда же без кофе без сахара из личной кофемашины — растворимый плебс он категорически презирает, предпочитая зерновую арабику и ручную мойку капучинатора.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🏍 Бездельник на двух колесах</h3>
+                            <p>Медуз официально предложил свою скромную кандидатуру в элитный бункер на должность «профессионального бездельника». И правда, зачем напрягаться, если у тебя есть мотоцикл, свежекупленная тачка и лютая жара на Южном Урале, пока весь остальной чат заносит майским снегом. Правда, личная жизнь у него весьма специфическая: стоит увидеть на улице красивую даму, как он мысленно оставляет её без одежды за доли секунды... а потом предательски звенит утренний будильник, и влажные фантазии растворяются в суровой реальности.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🐟 Высокие отношения: От миндаля к минтаю</h3>
+                            <p>Наш философ попытался завести с девочками разговор о платоническом сексе и ментальной связи. Но в суровых реалиях Бермудского треугольника «ментальная связь» быстро деградировала до «миндальной», а стараниями Свяжистки Ксю — и вовсе до «минтайной». Раз уж Медуз по знаку зодиака Рыбы, то пусть плавает на самом дне, ниже уровня суши, и гордится своим скользким рыбьим статусом.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">💻 Айти-снобизм и болотная столица</h3>
+                            <p>Медуз не упускает шанса побыть диванным экспертом во всём. Он авторитетно заявляет, что Москва — это сплошное болото, зато его родной Магнитогорск, где воздух насквозь пропитан металлом и жрицами любви — настоящий рай на земле. Параллельно он жестко душит бедную Ромашку за использование китайских смартфонов, высмеивает чужие магазины приложений и заставляет качать обновления через костыли.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-5 order-1 md:order-2">
+                    <div class="editorial-photo-frame relative mx-auto max-w-[400px]">
+                        <img src="https://i.imgur.com/h6JUuRP.jpeg" alt="Илья" class="w-full h-auto object-contain bg-gray-100" onerror="this.src='https://via.placeholder.com/600x800/e2e8f0/64748b?text=Илья'">
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="fine-line-light mx-auto w-1/3"></div>
+
+        <!-- 6. Милка -->
+        <article id="milka" class="scroll-mt-32">
+            <div class="md:grid md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-5">
+                    <div class="editorial-photo-frame reverse relative mx-auto max-w-[400px]">
+                        <img src="https://i.imgur.com/onDkwZ1.jpeg" alt="Милка" class="w-full h-auto object-contain bg-gray-100" onerror="this.src='https://via.placeholder.com/600x800/e2e8f0/64748b?text=Милка'">
+                    </div>
+                </div>
+                <div class="md:col-span-7 mt-8 md:mt-0">
+                    <div class="font-sans-chic text-gray-500 font-bold tracking-[0.2em] uppercase mb-4 text-xs">#06 Место</div>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 font-editorial uppercase tracking-tight text-gray-900">Милка <span class="text-2xl text-gray-400 lowercase">(Полина)</span></h2>
+                    
+                    <div class="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 font-sans-chic uppercase tracking-wide text-gray-900">👠 Интервью без штанов</h3>
+                            <p class="drop-cap">Полина познала истинный дзен удаленки: на серьезное собеседование по видеосвязи она надела строгую рубашку, благополучно оставшись внизу в домашних пижамных трусах. Впрочем, это меркнет по сравнению с ее прошлым офисным опытом. Милка с ностальгией поведала чату, как каждое утро она, ее замдиректора и начальник производства собирались вместе и с каменными лицами... сосали конфетки «Холс». Корпоративная этика, которую мы заслужили!</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🍆 Аналитика игрушек</h3>
+                            <p>Милка знатно взорвала чат, устроив закрытую онлайн-презентацию своей коллекции интимных игрушек для женской половины. Пока парни нервно сглатывали в сторонке, девчонки восторженно обсуждали, какой этот агрегат мягкий, как он профессионально двигается и что он даже с подогревом. Под впечатлением Аня вообще задалась резонным вопросом: «Зачем мне теперь мужик?». В ответ на мужские истерики Полина философски отрезала: «То, что я дрочу, не значит, что я шлюха». Ауф!</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🩸 Вампирский стартап</h3>
+                            <p>Когда у нашего местного сатаниста Jessie Jungle возникла острая нехватка крови девственницы для ритуала, Полина тут же предложила гениальный бизнес-план — продавать на эти нужды менструальную кровь. Заодно в чате случилась глубокая медицинская дискуссия: Милка на полном серьезе рассуждала, не считается ли она снова девственницей, раз секса давно не было и там «все могло зарасти».</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🛁 Квест на выживание: Без сна и ванной</h3>
+                            <p>Жизнь бьет Полину ключом (преимущественно разводным). Сначала суровые сантехники буквально разбомбили ей всю ванную из-за свища в трубе, испортив настроение на весь день. А сон для нее вообще стал мифом: она жалуется, что не спит сутками, борется с обмороками, но принципиально не ложится спать днем, чтобы «не сбить режим».</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🏍 Форсаж по-новосибирски</h3>
+                            <p>Чтобы снять стресс от бессонницы, разрушенной ванной и суровых будней, наша байкерша садится на мотоцикл и валит 230 км/ч по трассе. Периодически в этом потоке безумия она записывает в чат голосовые, где надрывно напевает треки Эминема, Гуфа и Басты прямо на ходу. Как она сама идеально резюмирует свою жизнь: «Я либо ною, либо кайфую». Золотой середины не предвидится!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="fine-line-light mx-auto w-1/3"></div>
+
+        <!-- 7. Роман -->
+        <article id="roman" class="scroll-mt-32">
+            <div class="md:grid md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-7 order-2 md:order-1 mt-8 md:mt-0">
+                    <div class="font-sans-chic text-rose-800 font-bold tracking-[0.2em] uppercase mb-4 text-xs">#07 Место</div>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 font-editorial uppercase tracking-tight text-gray-900">Роман</h2>
+                    
+                    <div class="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 font-sans-chic uppercase tracking-wide text-gray-900">🚽 Жертва шавухи</h3>
+                            <p class="drop-cap">У Романа произошла трагедия мирового масштаба: он жестко разболелся, пьет антибиотики, и, как он сам весьма поэтично и в красках признался на весь чат, его регулярно «проносит с пенкой». Сначала под подозрение в биологическом терроризме попала уличная шавуха, которую он имел неосторожность сожрать после прогулки. Но дедуктивный метод вывел его на истинного виновника: во всем виновата Наташа! Рома официально постановил: если в его жизни случается любой коллапс — это исключительно происки Наташи и её молитвы.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🔨 Банхаммер правосудия</h3>
+                            <p>Наш админ вершит правосудие с грацией пьяного инквизитора. Какую-то залетную мадам он молниеносно отправил в бан на долгие годы с лаконичной воспитательной формулировкой «подрасти». Но абсолютный шедевр его диктатуры и комплекса неполноценности — это изгнание новенькой участницы с официальной причиной «жопа слишком подтянутая». Слишком идеальным людям в Бермудском треугольнике не место, тут все должны страдать!</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">💔 Токсичный пикап и галоши</h3>
+                            <p>Романтика по-романовски — это угрожать Психее физической расправой во имя любви. Он регулярно козыряет тем, что знает её город и место работы, ласково обещая при случае разбить ей губу. А если ему будет лень ехать самому, он обещает задействовать свои криминальные связи на фабрике резиновых галош в её городе, чтобы она гарантированно «получила по жопе». Идеальный кавалер, девочки, занимайте очередь!</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🔎 Игры разума</h3>
+                            <p>В перерывах между карательными операциями Рома пытает чат картинками «найди отличие». Женская половина беседы в лице Галочки и Свяжистки Ксю ломает глаза, лупу и проверяет себя на прогрессирующую деменцию. А в итоге выясняется, что коварный Роман просто замазал в редакторе малюсенькое черное гусиное перышко на подушке или чью-то туфлю.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🥒 Кризис стеклотары</h3>
+                            <p>А еще Рома — это главный экономический аналитик чата. Когда зашла речь о том, чтобы выжимать апельсиновый сок дома, Рома авторитетно заявил, что пустые стеклянные банки для закаток нынче стоят таких бешеных денег, что дешевле пойти и купить целый ящик готового покупного сока. Выживает в суровых реалиях как может!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-5 order-1 md:order-2">
+                    <div class="editorial-photo-frame relative mx-auto max-w-[400px]">
+                        <img src="https://i.imgur.com/3iEmSDy.jpeg" alt="Роман" class="w-full h-auto object-contain bg-gray-100" onerror="this.src='https://via.placeholder.com/600x800/e2e8f0/64748b?text=Роман'">
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="fine-line-light mx-auto w-1/3"></div>
+
+        <!-- 8. Ксю -->
+        <article id="ksyu" class="scroll-mt-32">
+            <div class="md:grid md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-5">
+                    <div class="editorial-photo-frame reverse relative mx-auto max-w-[400px]">
+                        <img src="https://i.imgur.com/ebXhQ32.jpeg" alt="Ксю" class="w-full h-auto object-contain bg-gray-100" onerror="this.src='https://via.placeholder.com/600x800/e2e8f0/64748b?text=Ксю'">
+                    </div>
+                </div>
+                <div class="md:col-span-7 mt-8 md:mt-0">
+                    <div class="font-sans-chic text-gray-500 font-bold tracking-[0.2em] uppercase mb-4 text-xs">#08 Место</div>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 font-editorial uppercase tracking-tight text-gray-900">Ксю <span class="text-2xl text-gray-400 lowercase">(Свяжистка)</span></h2>
+                    
+                    <div class="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 font-sans-chic uppercase tracking-wide text-gray-900">🧶 Пятьдесят оттенков пряжи</h3>
+                            <p class="drop-cap">Свяжистка Ксю сразу расставила все точки над «i», заявив, что главное ее хобби — связывать людей. Правда, в свободное от этого опасного занятия время она вяжет свитера и вообще идет по жизни танцуя. Ее жизненное кредо звучит как идеальный слоган: «Чтоб ни начала, всегда свитером кончаю». А чтобы участники чата не расслаблялись, новенькая с порога начала требовать у всех фотографии паспортов — видимо, чтобы втихаря оформить на них ипотеку. Свои же капиталы эта коварная женщина прячет исключительно в мотках дорогой итальянской пряжи.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🍲 Оливьешная купель и арбалеты</h3>
+                            <p>В суровом быту Ксюша абсолютно беззащитна перед лицом технологий: у нее нет микроволновки, и она клянется, что даже забыла, как управлять этим дьявольским аппаратом. Готовить она категорически отказывается, снисходя только до выпечки тортиков. Недавно она загорелась идеей печь домашний хлеб, но для этого ей нужно скупить новую посуду. Зато у нее потрясающие фантазии об отдыхе: девушка на полном серьезе мечтает мыться прямо в салате оливье и требует предоставить ей личный бассейн с живой форелью. А если кто-то будет против — у нее припасен арбалет, из которого она очень любит пострелять.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🏖 Анапский дзен и токсикомания</h3>
+                            <p>Жизнь у моря диктует свои суровые условия. Когда Ксюше посоветовали приобрести простынь с подогревом от холодов, она гордо отказалась, заявив, что ей проще закопаться в песок прямо в Анапе или устроить себе стоун-терапию на пляже. На балконе у нее висит модная качеля-кокон и ждет своего часа кальян, но чтобы до них добраться, нужно сперва разгрести там лютые завалы. Кстати, недавно она устроила себе шикарный трип: красила веранду в детском саду и так надышалась краской, что потом мучилась от жесткой интоксикации.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🎬 Кинематографическое фиаско</h3>
+                            <p>Устав от суровых будней, наша героиня попросила у чата посоветовать ей добрую сказку, чтобы восстановить веру в себя, в людей, в любовь и искреннюю дружбу. Коварный Пабло Эскобар не моргнув глазом подсунул ей психологический триллер «Лучшее предложение». Итог просмотра закономерен: вера в человечество улетела в глубочайший минус, зато вера в собственную паранойю и интуицию пробила потолок.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="fine-line-light mx-auto w-1/3"></div>
+
+        <!-- 9. Пабло -->
+        <article id="pablo" class="scroll-mt-32">
+            <div class="md:grid md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-7 order-2 md:order-1 mt-8 md:mt-0">
+                    <div class="font-sans-chic text-rose-800 font-bold tracking-[0.2em] uppercase mb-4 text-xs">#09 Место</div>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 font-editorial uppercase tracking-tight text-gray-900">Пабло <span class="text-2xl text-gray-400 lowercase">(Донор)</span></h2>
+                    
+                    <div class="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 font-sans-chic uppercase tracking-wide text-gray-900">🔥 Трагедия в душе</h3>
+                            <p class="drop-cap">Наш главный Казанова, он же недавно переименованный Донор, пережил страшную утрату. Пойдя в душ с телефоном (видимо, чтобы наслаждаться музыкой или, как он сам ляпнул, фантазировать на аватарку Галочки), он его благополучно утопил на мокром полу. Экран предательски покрылся полосами, а Пабло на полном серьезе собирался делать своему китайскому гаджету искусственное дыхание. Теперь этот гений выживания философски рассуждает о том, как хорошо жить без телефона, пока его кошелек рыдает.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">💔 Безответная любовь</h3>
+                            <p>Отношения Пабло и Ани — это готовый сценарий для ситкома про неудачного пикапера. Он гордо носит титул «нищего романтика». Наш герой закидывает Аню токсичными комплиментами, сравнивая ее с ювелирным магазином, в который непременно «нужно проникнуть». Он даже мечтает, чтобы она родила ему дочь — мини-копию Ани. Аня же в ответ только включает трек «Нищий романтик», крутит у виска и просит его устроиться на нормальную работу, чтобы просто давать ей деньги.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🔧 Мастер на все руки</h3>
+                            <p>Пабло не скрывает своих выдающихся талантов: сантехником он трудится с юных лет и готов починить любой смеситель. Но его инженерный гений на этом не заканчивается. Решив выяснить, почему не заводится его старая машина, он поменял бензонасос так виртуозно, что залил весь задний салон бензином. Видимо, теперь ездит с открытыми окнами и ловит галлюцинации по пути на работу.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🌊 Голый заплыв</h3>
+                            <p>В приступах ночного откровения Пабло признался, что обожает плавать абсолютно голышом ночью на пляжах Адлера. А вот со спортом отношения натянутые: он клятвенно обещал пойти в спортзал классически «с понедельника», но пока что гордо носит свой животик, называя его историческим признаком богатства. Дешевый алкоголь он презирает, заявляя, что он за ЗОЖ, и предпочитает спускать все свои кровные исключительно на энергетики.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">👨‍👩‍👦 Две мамы</h3>
+                            <p>У нашего мачо в чате все схвачено: он обзавелся сразу двумя мамами — Наташей и Машей, у которых регулярно интересуется, что сегодня на ужин, заставляя их выбирать между взорвавшимися сосисками и курицей. Идеально устроился пацан!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-5 order-1 md:order-2">
+                    <div class="editorial-photo-frame relative mx-auto max-w-[400px]">
+                        <img src="https://i.imgur.com/vQ4rjxr.jpeg" alt="Пабло" class="w-full h-auto object-contain bg-gray-100" onerror="this.src='https://via.placeholder.com/600x800/e2e8f0/64748b?text=Пабло'">
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <div class="fine-line-light mx-auto w-1/3"></div>
+
+        <!-- 10. Китсуни -->
+        <article id="kitsuni" class="scroll-mt-32">
+            <div class="md:grid md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-5">
+                    <div class="editorial-photo-frame reverse relative mx-auto max-w-[400px]">
+                        <img src="https://i.imgur.com/njZmBEq.jpeg" alt="Китсуни" class="w-full h-auto object-contain bg-gray-100" onerror="this.src='https://via.placeholder.com/600x800/e2e8f0/64748b?text=Китсуни'">
+                    </div>
+                </div>
+                <div class="md:col-span-7 mt-8 md:mt-0">
+                    <div class="font-sans-chic text-gray-500 font-bold tracking-[0.2em] uppercase mb-4 text-xs">#10 Место</div>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 font-editorial uppercase tracking-tight text-gray-900">Китсуни <span class="text-2xl text-gray-400 lowercase">(Настя)</span></h2>
+                    
+                    <div class="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 font-sans-chic uppercase tracking-wide text-gray-900">🤫 Синдром Бенджамина Баттона</h3>
+                            <p class="drop-cap">По официальным данным местной разведки, наша героиня — 36-летняя Анастасия из сурового Пермского края. Но в душе и на словах она отчаянно пытается откосить на 25-летнюю наивную девчушку, полностью отрицая реальность. Когда Рома ехидно намекнул, что ей пора бы уже потихоньку готовиться к земле, Настя встала в позу и железобетонно заявила: «Я не постарею! Никада!».</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">💸 Финансовый гений</h3>
+                            <p>Настя — королева российской экономики и планирования бюджета. Она гордо заявляет, что платит за свою ипотеку смешные копейки (какие-то шесть с половиной тысяч рублей), и это дает ей право чувствовать себя роскошной, состоятельной женщиной. Но роскошной женщине нужны щедрые спонсоры! Поэтому она в открытую вымогает у Романа новый Айфон. А когда узнала, что его наушники стоят бешеные деньги, у нее чуть инфаркт не случился от такой столичной расточительности.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🔞 Пермский пикап</h3>
+                            <p>Отношения Насти и Ромы — это готовый сюжет для очень странного фильма для взрослых. Сначала она по-матерински чешет ему пузико, а потом обещает отправить его голеньким бегать по плантации конопли, отрабатывая роль «почти негра». Но абсолютный шедевр её романтики и заботы — это обещание подарить Роме на праздник ведро вазелина и одну (всего одну!) салфеточку. Ну а вишенка на торте её флирта: уходя в душ, она как бы между делом приказала Роме побрить ей пятую точку. Высокие, высокие отношения!</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 mt-8 font-sans-chic uppercase tracking-wide text-gray-900">🥔 Огородный эксгибиционизм</h3>
+                            <p>Как наша лисица проводит майские праздники? Как истинная женщина — весь день стоит кверху попой на огороде, высаживая картофель. Самое пикантное в этой ситуации то, что заборов в её дачном товариществе не предусмотрено, поэтому наслаждаться этим дивным видом могут абсолютно все соседи без регистрации и СМС. Сама Настя, правда, уверяет, что там все стоят в одинаковых позах, так что никто ни к кому не пристраивается, но звучит это всё равно крайне подозрительно.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Интерактив в конце -->
+    <section class="max-w-3xl mx-auto mt-32 px-4 text-center">
+        <div class="bg-white p-12 shadow-2xl border border-gray-100 relative">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 font-editorial uppercase tracking-widest text-gray-900">Колесо Судьбы</h2>
+            <div class="fine-line mx-auto w-16 mb-6"></div>
+            <p class="text-gray-500 mb-10 font-sans-chic tracking-wide">Узнай, чья энергетика овладела тобой сегодня.</p>
+            
+            <button onclick="spinRoulette()" class="bg-gray-900 hover:bg-rose-900 text-white font-sans-chic uppercase tracking-[0.2em] text-sm font-bold py-4 px-12 transition-colors duration-300">
+                Запустить
+            </button>
+
+            <div id="roulette-result" class="mt-12 p-8 border border-gray-200 bg-[#F9F8F6]">
+                <h3 id="result-name" class="text-2xl font-bold text-rose-800 mb-4 font-editorial uppercase tracking-wide"></h3>
+                <p id="result-desc" class="text-gray-700 italic leading-relaxed"></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="mt-32 py-12 text-center text-gray-400 border-t border-gray-300 font-sans-chic text-sm">
+        <p class="uppercase tracking-widest mb-4">© 2026 Вестник Треугольника</p>
+        <p class="italic lowercase">Все права защищены, а пельмени разварены.</p>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="mt-8 text-gray-900 hover:text-rose-800 uppercase tracking-widest font-bold transition-colors">Наверх ↑</button>
+    </footer>
+
+    <!-- Скрипт для интерактива -->
+    <script>
+        const characters = [
+            { name: "Ты сегодня Наташа! 👑", desc: "Смирись, сегодня ты виноват(а) во всем. Даже в том, что у соседа подгорели котлеты. Время пить виски с колой под BTS!" },
+            { name: "Ты сегодня МУРковка! 🥕", desc: "У тебя кризис личности: ты солидная дама, читающая про маньяков, которая хочет разводить цыплят на балконе." },
+            { name: "Ты сегодня Аня! 🎧", desc: "Ты устроишь скандал из-за пропавших вещей, найдешь их, а потом поймешь, что они тебе больше не подходят. Драма обеспечена!" },
+            { name: "Ты сегодня Jessie! 🎬", desc: "Твой день — это хоррор про таракана. Жди, пока Том Круз наконец-то ответит на твое сообщение с 2012 года." },
+            { name: "Ты сегодня Илья! 🥩", desc: "Твой уровень снобизма сегодня пробил потолок. Пора заваривать лапшу со вкусом мохито и осуждать всех вокруг." },
+            { name: "Ты сегодня Милка! 🏍️", desc: "Дзен удаленки постигнут: ты решаешь серьезные вопросы в пижамных штанах, а вечером умчишься в закат на скорости 230 км/ч." },
+            { name: "Ты сегодня Роман! 🔨", desc: "Ты карающий меч правосудия! Раздаешь баны направо и налево, попутно жалуясь на шаурму. Во всем виновата Наташа!" },
+            { name: "Ты сегодня Ксю! 🧶", desc: "Ты мечтаешь купаться в салате оливье, а все свои миллионы прячешь в элитной итальянской пряже." },
+            { name: "Ты сегодня Пабло! 📱", desc: "Ты нищий романтик. Твоя главная миссия на сегодня — не утопить свой телефон в душе, фантазируя о высоком." },
+            { name: "Ты сегодня Китсуни! 🦊", desc: "Ты официально отказываешься стареть! Высаживай картошку, вымогай новый айфон и требуй от жизни максимума." }
+        ];
+
+        function spinRoulette() {
+            const resultDiv = document.getElementById('roulette-result');
+            const nameEl = document.getElementById('result-name');
+            const descEl = document.getElementById('result-desc');
+            
+            resultDiv.classList.remove('show');
+            
+            let counter = 0;
+            const interval = setInterval(() => {
+                const randomTemp = characters[Math.floor(Math.random() * characters.length)];
+                nameEl.textContent = randomTemp.name;
+                descEl.textContent = "...";
+                
+                // Временно показываем без анимации
+                resultDiv.style.display = 'block';
+                resultDiv.style.opacity = '0.5';
+
+                counter++;
+                
+                if (counter > 10) {
+                    clearInterval(interval);
+                    const finalChar = characters[Math.floor(Math.random() * characters.length)];
+                    nameEl.textContent = finalChar.name;
+                    descEl.textContent = finalChar.desc;
+                    
+                    resultDiv.style.opacity = '1';
+                    resultDiv.classList.add('show');
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
